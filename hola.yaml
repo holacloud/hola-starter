@@ -1,0 +1,69 @@
+# hola-starter: one small app that uses every service `hola deploy` manages.
+#
+#   static site (files + Glue static router) ........ public/
+#   lambdas (JavaScript) ............................ api/*.js
+#   database (inceptiondb) .......................... databases.main
+#   bucket (files) .................................. buckets: [exports]
+#   container (run) ................................. svc/ (Go, Dockerfile)
+#   project config and secrets (Glue) ............... config:, secrets:
+#   project logs (instantlogs) ...................... console.log -> hola logs
+#   login of the app's users (Glue project auth) .... /auth/login, /auth/me
+#
+# There are no project ids in this file: the environment `app` deploys to
+# the project of your API key (`hola login`), or to $HOLA_PROJECT_ID. The
+# same checkout deploys unchanged to as many projects as you want.
+project: hola-starter
+
+environments:
+  app: {}                       # domain: hola.cloud (HOLA_DOMAIN overrides it)
+
+static:
+  dir: public/
+  path: /
+  bucket: site
+
+lambdas:
+  - { name: info,            method: GET,    path: /api/info,               file: api/info.js }
+  - { name: messages-list,   method: GET,    path: /api/messages,           file: api/messages-list.js }
+  - { name: messages-create, method: POST,   path: /api/messages,           file: api/messages-create.js }
+  - { name: messages-clear,  method: DELETE, path: /api/messages,           file: api/messages-clear.js }
+  - { name: exports-create,  method: POST,   path: /api/exports,            file: api/exports-create.js }
+  - { name: exports-list,    method: GET,    path: /api/exports,            file: api/exports-list.js }
+  - { name: exports-get,     method: GET,    path: "/api/exports/{name}",   file: api/exports-get.js }
+
+databases:
+  main:
+    collections:
+      messages:
+        indexes:
+          - { name: by-id,   field: id, type: map }
+          - { name: by-date, type: btree, fields: [created_at] }
+
+# extra buckets (the site has its own, static.bucket); ${bucket.exports} in lambdas
+buckets: [exports]
+
+# NOT secret: in git, stored as the project config in Glue.
+# Lambdas: hola.config("APP_NAME"). Containers: environment variables.
+config:
+  APP_NAME: hola starter
+  WELCOME: Hello from hola.cloud!
+  MAX_MESSAGES: "50"
+
+# Names only. Values: `hola secrets set ADMIN_TOKEN` (never in git).
+# Lambdas: hola.secret("ADMIN_TOKEN"). Containers: environment variables.
+secrets: [ADMIN_TOKEN]
+
+containers:
+  - name: svc
+    build: svc/                 # docker build of this directory, uploaded by hola
+    port: 8080
+    path: /svc                  # Glue container router: <host>/svc/...
+    cpu: 0.25
+    memory: 64Mi
+    env: { LOG_PREFIX: "svc: " }
+
+# Schedules are validated but NOT deployed yet: the platform has no cron
+# (the scheduler service is a task queue). Uncomment to see `hola plan` list
+# it as "skip".
+# schedules:
+#   - { name: nightly-export, cron: "0 3 * * *", http: /api/exports }

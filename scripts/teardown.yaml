@@ -1,0 +1,17 @@
+# Teardown manifest: an empty project. With --prune, hola deletes what the
+# starter created (lambdas, databases, config, secrets, empty buckets) and
+# stops the container:
+#
+#   hola plan   -m scripts/teardown.yaml --prune     # review first!
+#   hola deploy -m scripts/teardown.yaml --prune
+#
+# WARNING: --prune deletes EVERYTHING of the project that is not in this
+# file, including resources the starter did not create. Use it only on a
+# project made for the starter. Buckets that still have files are kept.
+project: hola-starter
+environments:
+  app: {}
+buckets: []
+containers: []
+config: {}
+secrets: []

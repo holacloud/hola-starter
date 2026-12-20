@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hola starter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="app">hola starter</h1>
+      <p id="welcome" class="muted"></p>
+    </div>
+    <div id="user" class="user"></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Services</h2>
+      <p class="muted">Every row is a live call from this page to the project.</p>
+      <table id="checks">
+        <tr data-check="static"><td>Static site</td><td>files bucket <code>site</code> behind a Glue static router</td><td class="st">ok</td></tr>
+        <tr data-check="lambda"><td>Lambdas</td><td><code>GET /api/info</code></td><td class="st">…</td></tr>
+        <tr data-check="config"><td>Project config</td><td><code>hola.config("WELCOME")</code></td><td class="st">…</td></tr>
+        <tr data-check="secret"><td>Project secret</td><td><code>hola.secret("ADMIN_TOKEN")</code> is set</td><td class="st">…</td></tr>
+        <tr data-check="db"><td>Database</td><td>InceptionDB <code>main.messages</code></td><td class="st">…</td></tr>
+        <tr data-check="bucket"><td>Bucket</td><td>files bucket <code>exports</code></td><td class="st">…</td></tr>
+        <tr data-check="container"><td>Container</td><td>Run service <code>svc</code> at <code>/svc/</code></td><td class="st">…</td></tr>
+        <tr data-check="auth"><td>User login</td><td>Glue project auth, <code>/auth/me</code></td><td class="st">…</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Messages</h2>
+      <form id="post">
+        <input id="text" maxlength="280" placeholder="Write a message" autocomplete="off" required>
+        <button>Post</button>
+      </form>
+      <ul id="messages"></ul>
+    </section>
+
+    <section>
+      <h2>Exports</h2>
+      <p class="muted">Copies the messages to a JSON file in the <code>exports</code> bucket.</p>
+      <button id="export">Export now</button>
+      <ul id="exports"></ul>
+    </section>
+
+    <section>
+      <h2>Container</h2>
+      <pre id="svc">…</pre>
+    </section>
+  </main>
+
+  <footer class="muted">
+    Deployed with <code>hola deploy</code> · <a href="https://github.com/holacloud/hola-starter">source</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# local secrets
+.env
+# hola dev state (keys, data, logs)
+.hola/
