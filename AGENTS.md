@@ -14,7 +14,9 @@ guide of the CLI (manifest, MCP tools, errors); `hola mcp` is its MCP server.
   Promises) run on every request with globals: `body()` (read once),
   `param()`, `query()`, `header()`, `auth()`, `write()`, `writeStatus()`,
   `setHeader()`, `console.*`, `uuid()`, `hola.fetch(service, path, opts)`,
-  `hola.config(NAME)`, `hola.secret(NAME)`. `${db.main}`,
+  `hola.config(NAME)`, `hola.secret(NAME)`, `json(status, data)` and
+  `hola.db("main").collection("messages")` (`insert`, `find`, `findOne`,
+  `patch`, `remove`). `${db.main}`,
   `${bucket.exports}` and `${env}` are replaced by `hola deploy`.
 - `public/`: static site. Use root-relative URLs (`/api/...`, `/svc/`,
   `/auth/me`) so it works on any host and on `hola dev`.
@@ -43,6 +45,13 @@ environment `dev`; containers are skipped there), then
 
 ## Rules
 
+- An API route answers `404 lambda_not_found` when no lambda serves it,
+  `500 lambda_error` when the lambda threw: read `request_id` and run
+  `hola logs --request-id <id>`.
+- If `hola plan` reports `app.mismatch`, stop and ask the user: the project
+  has another app. Never pass `--replace-app` on your own.
+- Queries need a `limit`: the InceptionDB HTTP API returns 1 document by
+  default (`hola.db(...).find` returns 20).
 - Never read, print, store or commit secret values. `secrets:` holds names
   only; the user stores values with `hola secrets set NAME`. `.env` is
   git-ignored and must stay so. Never ask the user to paste a secret or an
