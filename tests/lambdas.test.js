@@ -75,3 +75,14 @@ test("exports go to the bucket and can be listed and read", () => {
   assert.strictEqual(invoke(p, "exports-get.js", { params: { name: "../x" } }).status, 400);
   assert.strictEqual(invoke(p, "exports-get.js", { params: { name: "messages-2026.json" } }).status, 404);
 });
+
+test("json() and hola.db() of the runtime work in the harness", () => {
+  const p = platform();
+  const code = `
+    var c = hola.db("main").collection("messages");
+    c.insert([{ id: "1", created_at: "1" }, { id: "2", created_at: "2" }]);
+    json(200, { one: c.find().length, all: c.find({ limit: -1 }).length, first: c.findOne().id });`;
+  const r = invoke(p, "inline.js", { code });
+  assert.equal(r.status, 200);
+  assert.deepEqual({ ...r.json }, { one: 1, all: 2, first: "1" });
+});

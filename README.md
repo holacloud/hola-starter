@@ -50,7 +50,7 @@ cd hola-starter
    mode 0600):
 
    ```sh
-   hola login            # asks for the API key and the secret
+   hola login            # asks for the API key and the secret (--domain <domain> for another installation)
    hola whoami           # project-... on hola.cloud
    ```
 
@@ -232,13 +232,15 @@ AGENTS.md            notes for AI coding agents
 
 | Error | Fix |
 |---|---|
-| `missing_credentials` | `hola login` (or `HOLA_API_KEY`/`HOLA_API_SECRET`) |
+| `missing_credentials` | `hola login` (or `HOLA_API_KEY`/`HOLA_API_SECRET`); for another installation, `hola login --domain <domain>` and `domain: <domain>` in the environment |
 | `project_mismatch` | the key is of another project than `HOLA_PROJECT_ID`/`project_id`: `hola whoami` |
 | `missing_secrets` | `hola secrets set ADMIN_TOKEN`, then deploy again |
 | `docker_not_found`, `docker_failed` | start Docker (25+); the message has the docker output |
 | `deploy_failed` (container) | `hola logs --source run`, fix `svc/`, deploy again |
 | the page shows `failed` in a row | `hola logs --source lambda`; `hola plan` must show 0 changes |
-| `/api/...` answers an empty 200 | the lambda does not exist (deleted, or not deployed yet): `hola plan` |
+| `/api/...` answers `404 lambda_not_found` | no lambda serves that path (typo, deleted, or not deployed yet): `hola plan` |
+| `/api/...` answers `500 lambda_error` | the lambda threw an exception: `hola logs --request-id <request_id>` |
+| `app_mismatch` | the project has another app: check the project and the key, or `hola deploy --replace-app <its name>` |
 | `secrets_disabled` | the platform has no secrets key: tell its operator |
 
 ## License
