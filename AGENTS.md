@@ -8,8 +8,9 @@ guide of the CLI (manifest, MCP tools, errors); `hola mcp` is its MCP server.
 
 - `hola.yaml`: static site, lambdas, database, buckets, config, secrets,
   container. One environment, `app`, **without project_id**: it deploys to the
-  project of the API key in use (`hola login`, `HOLA_API_KEY`) or to
-  `HOLA_PROJECT_ID`. Do not add project ids or hosts to the code.
+  project chosen with `hola login` in this folder, or to that of
+  `HOLA_API_KEY` or `HOLA_PROJECT_ID`. To log in, run `hola login --json` in
+  the background and give the user the URL and the code. Do not add project ids or hosts to the code.
 - `api/*.js`: lambdas. Each file is a script (no modules, no `require`, no
   Promises) run on every request with globals: `body()` (read once),
   `param()`, `query()`, `header()`, `auth()`, `write()`, `writeStatus()`,

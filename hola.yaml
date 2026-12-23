@@ -10,7 +10,7 @@
 #   login of the app's users (Glue project auth) .... /auth/login, /auth/me
 #
 # There are no project ids in this file: the environment `app` deploys to
-# the project of your API key (`hola login`), or to $HOLA_PROJECT_ID. The
+# the project you chose with `hola login`, or to $HOLA_PROJECT_ID. The
 # same checkout deploys unchanged to as many projects as you want.
 project: hola-starter
 
