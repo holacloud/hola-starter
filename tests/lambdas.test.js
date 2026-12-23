@@ -81,8 +81,8 @@ test("json() and hola.db() of the runtime work in the harness", () => {
   const code = `
     var c = hola.db("main").collection("messages");
     c.insert([{ id: "1", created_at: "1" }, { id: "2", created_at: "2" }]);
-    json(200, { all: c.find().length, first: c.findOne().id });`;
+    json(200, { one: c.find().length, all: c.find({ limit: -1 }).length, first: c.findOne().id });`;
   const r = invoke(p, "inline.js", { code });
   assert.equal(r.status, 200);
-  assert.deepEqual({ ...r.json }, { all: 2, first: "1" });
+  assert.deepEqual({ ...r.json }, { one: 1, all: 2, first: "1" });
 });

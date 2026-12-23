@@ -91,9 +91,9 @@
   };
 
   // find({index, filter, reverse, skip, limit...}): an array, [] when
-  // nothing matches. limit is 20 unless given (the HTTP API uses 1).
+  // nothing matches. As in the HTTP API, limit is 1 unless given (-1: all).
   Collection.prototype.find = function (q) {
-    q = Object.assign({ limit: 20 }, q === undefined ? {} : query("find", q));
+    q = q === undefined ? {} : query("find", q);
     return this._call("find", stringify(q));
   };
 

@@ -50,8 +50,8 @@ environment `dev`; containers are skipped there), then
   `hola logs --request-id <id>`.
 - If `hola plan` reports `app.mismatch`, stop and ask the user: the project
   has another app. Never pass `--replace-app` on your own.
-- Queries need a `limit`: the InceptionDB HTTP API returns 1 document by
-  default (`hola.db(...).find` returns 20).
+- Queries need a `limit`: the InceptionDB HTTP API and
+  `hola.db(...).find` return 1 document by default (`limit: -1` returns all).
 - Never read, print, store or commit secret values. `secrets:` holds names
   only; the user stores values with `hola secrets set NAME`. `.env` is
   git-ignored and must stay so. Never ask the user to paste a secret or an
