@@ -40,21 +40,24 @@ git clone https://github.com/holacloud/hola-starter
 cd hola-starter
 ```
 
-1. **Create a project** in the console (<https://console.hola.cloud>, *New
-   project*). Every new project gets a free host such as
+1. **Create the project and log in.** The command shows a page and a code: in
+   the browser, sign in, check that the code is the one of your terminal, and
+   authorize. Every new project gets a free host such as
    `bright-otter.holacloud.app` and has user login enabled.
-2. **Create an API key of the project**: open the project's *Projects API*
-   page (<https://projects.hola.cloud>), *API Keys*, *Generate API Key*. Copy the
-   key and the secret: the secret is shown only once.
-3. **Log in** with that key (it is stored in `~/.config/hola/credentials.json`,
-   mode 0600):
 
    ```sh
-   hola login            # asks for the API key and the secret (--domain <domain> for another installation)
+   hola projects create starter   # or: hola login, to choose a project you have
+   ```
+
+   (`--domain <domain>` for another installation.)
+2. **Check it.** The API key is stored in `~/.config/hola/credentials.json`
+   (mode 0600), and this folder is now associated with the project:
+
+   ```sh
    hola whoami           # project-... on hola.cloud
    ```
 
-4. **Store the secret** the app needs. It is never written in git: keep it in
+3. **Store the secret** the app needs. It is never written in git: keep it in
    `.env` (git-ignored) or type it.
 
    ```sh
@@ -64,7 +67,7 @@ cd hola-starter
    hola secrets list                          # ADMIN_TOKEN present
    ```
 
-5. **Plan and deploy**:
+4. **Plan and deploy**:
 
    ```sh
    make check            # offline: hola validate + unit tests
@@ -76,7 +79,7 @@ cd hola-starter
    `hola plan` and `hola deploy` print the target project first
    (`Plan for app: project-... on hola.cloud`): check it.
 
-6. **Open it**:
+5. **Open it**:
 
    ```sh
    hola open             # https://<your host>/
@@ -130,10 +133,10 @@ hola logs --source glue        # access log of the project's hosts
 
 ## Deploy the same repo to a second project
 
-Create another project and API key (steps 1 and 2), then:
+In the same folder:
 
 ```sh
-hola login                     # the key of the second project (now the default)
+hola projects create second    # the folder now uses it (hola login --browser: one you have)
 hola secrets set ADMIN_TOKEN   # secrets are per project
 hola deploy
 hola open                      # another host, another database, bucket and container
@@ -147,7 +150,8 @@ HOLA_PROJECT_ID=project-<first> hola plan
 HOLA_PROJECT_ID=project-<second> hola logs -f
 ```
 
-In CI, use environment variables instead of `hola login`:
+In CI, create an API key in the console (*project > API keys*) and use
+environment variables instead of `hola login`:
 `HOLA_API_KEY=... HOLA_API_SECRET=... hola deploy --yes`.
 
 To give a project a fixed name in `hola.yaml` (for example `prod` and
